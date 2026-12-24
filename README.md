@@ -45,4 +45,4 @@ The data is observational and dates from 1994. The results describe how these mo
 
 Jiarui (Vili) Dai, Susan, Aurora, and Emma built this project for the Fall 2024 Data Dive. Vili Dai corrected the analysis in December 2026.
 
-The data comes from Becker and Kohavi (1996), [Adult](https://doi.org/10
+The data comes from Becker and Kohavi (1996), [Adult](https://doi.org/10)
