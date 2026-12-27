@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">High accuracy, low recall</title>
+  <desc id="d">Women's model on the test set: accuracy 91.4%, always guessing the lower class 88.6%, share of high earners found 40.4%.</desc>
+  <!-- An opaque background keeps the text readable in GitHub's dark theme. Bar scale: 400 px = 100%. -->
+  <rect width="760" height="250" fill="#ffffff"/>
+  <text x="24" y="38" font-size="19" font-weight="700" fill="#17181c">91% accurate, but it finds only 40% of the high earners</text>
+  <g font-size="15" fill="#17181c">
+    <text x="24" y="87">Accuracy</text>
+    <text x="24" y="135">Always guess &lt;=50K</text>
+    <text x="24" y="183" font-weight="700">High earners found (recall)</text>
+    <rect x="240" y="74" width="365.6" height="18" fill="#a9acb5"/>
+    <rect x="240" y="122" width="354.4" height="18" fill="#a9acb5"/>
+    <rect x="240" y="170" width="161.6" height="18" fill="#c5351a"/>
+    <text x="616" y="88">91.4%</text>
+    <text x="604" y="136">88.6%</text>
+    <text x="412" y="184" font-weight="700">40.4%</text>
+  </g>
+  <text x="24" y="228" font-size="13" fill="#5c5f68">Logistic regression, women, 2,939 test rows, 0.5 cutoff</text>
+</svg>
