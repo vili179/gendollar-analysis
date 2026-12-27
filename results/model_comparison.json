@@ -1,0 +1,480 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "torch": "2.16.0+cu132"
+  },
+  "results": [
+    {
+      "group": "All",
+      "test_rows": 9045,
+      "test_high_earners": 2242,
+      "baseline_accuracy": 0.7521,
+      "models": {
+        "Logistic regression": {
+          "best_params": {
+            "C": 1
+          },
+          "fits": 1,
+          "accuracy": 0.8272,
+          "precision": 0.6862,
+          "recall": 0.558,
+          "roc_auc": 0.8816,
+          "seed_std": null,
+          "subsample_std": {
+            "accuracy": 0.0008,
+            "precision": 0.003,
+            "recall": 0.0021,
+            "roc_auc": 0.0002
+          }
+        },
+        "Gradient boosting": {
+          "best_params": {
+            "learning_rate": 0.05,
+            "max_iter": 100
+          },
+          "fits": 5,
+          "accuracy": 0.838,
+          "precision": 0.7039,
+          "recall": 0.5981,
+          "roc_auc": 0.8918,
+          "seed_std": {
+            "accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.0
+          },
+          "subsample_std": {
+            "accuracy": 0.0007,
+            "precision": 0.0023,
+            "recall": 0.005,
+            "roc_auc": 0.0004
+          }
+        },
+        "PyTorch MLP": {
+          "best_params": {
+            "hidden_sizes": [
+              64,
+              32
+            ]
+          },
+          "fits": 5,
+          "accuracy": 0.838,
+          "precision": 0.7075,
+          "recall": 0.5905,
+          "roc_auc": 0.8912,
+          "seed_std": {
+            "accuracy": 0.0009,
+            "precision": 0.0043,
+            "recall": 0.0106,
+            "roc_auc": 0.0006
+          },
+          "subsample_std": {
+            "accuracy": 0.0013,
+            "precision": 0.0084,
+            "recall": 0.0132,
+            "roc_auc": 0.0004
+          }
+        }
+      },
+      "differences": [
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "accuracy",
+          "low": 0.006,
+          "high": 0.0157
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "precision",
+          "low": 0.0052,
+          "high": 0.0306
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "recall",
+          "low": 0.0268,
+          "high": 0.0534
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0076,
+          "high": 0.0132
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "accuracy",
+          "low": 0.0063,
+          "high": 0.0149
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "precision",
+          "low": 0.0097,
+          "high": 0.0319
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "recall",
+          "low": 0.0202,
+          "high": 0.0446
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0072,
+          "high": 0.0122
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "accuracy",
+          "low": -0.0032,
+          "high": 0.0027
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "precision",
+          "low": -0.0044,
+          "high": 0.0106
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "recall",
+          "low": -0.0161,
+          "high": 0.0005
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "roc_auc",
+          "low": -0.0024,
+          "high": 0.0009
+        }
+      ],
+      "equal_count": {
+        "logreg_flagged": 1823,
+        "logreg_found": 1251,
+        "boosting_flagged": 1905,
+        "boosting_found": 1341,
+        "logreg_recall_at_boosting_count": 0.5745,
+        "boosting_recall": 0.5981,
+        "gain_low": 0.0142,
+        "gain_high": 0.0337
+      }
+    },
+    {
+      "group": "Women",
+      "test_rows": 2939,
+      "test_high_earners": 334,
+      "baseline_accuracy": 0.8864,
+      "models": {
+        "Logistic regression": {
+          "best_params": {
+            "C": 0.1
+          },
+          "fits": 1,
+          "accuracy": 0.9143,
+          "precision": 0.7181,
+          "recall": 0.4042,
+          "roc_auc": 0.9111,
+          "seed_std": null,
+          "subsample_std": {
+            "accuracy": 0.0009,
+            "precision": 0.0066,
+            "recall": 0.0066,
+            "roc_auc": 0.0003
+          }
+        },
+        "Gradient boosting": {
+          "best_params": {
+            "learning_rate": 0.05,
+            "max_iter": 100
+          },
+          "fits": 5,
+          "accuracy": 0.9194,
+          "precision": 0.7082,
+          "recall": 0.494,
+          "roc_auc": 0.92,
+          "seed_std": {
+            "accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.0
+          },
+          "subsample_std": {
+            "accuracy": 0.0011,
+            "precision": 0.0096,
+            "recall": 0.0138,
+            "roc_auc": 0.0016
+          }
+        },
+        "PyTorch MLP": {
+          "best_params": {
+            "hidden_sizes": [
+              128,
+              64
+            ]
+          },
+          "fits": 5,
+          "accuracy": 0.9199,
+          "precision": 0.7133,
+          "recall": 0.494,
+          "roc_auc": 0.9199,
+          "seed_std": {
+            "accuracy": 0.0015,
+            "precision": 0.0069,
+            "recall": 0.0282,
+            "roc_auc": 0.0009
+          },
+          "subsample_std": {
+            "accuracy": 0.0018,
+            "precision": 0.0168,
+            "recall": 0.0263,
+            "roc_auc": 0.0009
+          }
+        }
+      },
+      "differences": [
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "accuracy",
+          "low": -0.0014,
+          "high": 0.0116
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "precision",
+          "low": -0.0573,
+          "high": 0.0404
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "recall",
+          "low": 0.0473,
+          "high": 0.1339
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0031,
+          "high": 0.0157
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "accuracy",
+          "low": 0.0011,
+          "high": 0.0108
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "precision",
+          "low": -0.0393,
+          "high": 0.0318
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "recall",
+          "low": 0.0575,
+          "high": 0.1229
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0052,
+          "high": 0.0126
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "accuracy",
+          "low": -0.0041,
+          "high": 0.0048
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "precision",
+          "low": -0.0249,
+          "high": 0.0337
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "recall",
+          "low": -0.0304,
+          "high": 0.0285
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "roc_auc",
+          "low": -0.0056,
+          "high": 0.0053
+        }
+      ],
+      "equal_count": {
+        "logreg_flagged": 188,
+        "logreg_found": 135,
+        "boosting_flagged": 233,
+        "boosting_found": 165,
+        "logreg_recall_at_boosting_count": 0.4671,
+        "boosting_recall": 0.494,
+        "gain_low": 0.0031,
+        "gain_high": 0.0609
+      }
+    },
+    {
+      "group": "Men",
+      "test_rows": 6106,
+      "test_high_earners": 1908,
+      "baseline_accuracy": 0.6875,
+      "models": {
+        "Logistic regression": {
+          "best_params": {
+            "C": 10
+          },
+          "fits": 1,
+          "accuracy": 0.7892,
+          "precision": 0.6911,
+          "recall": 0.5886,
+          "roc_auc": 0.8543,
+          "seed_std": null,
+          "subsample_std": {
+            "accuracy": 0.0008,
+            "precision": 0.0012,
+            "recall": 0.0038,
+            "roc_auc": 0.0003
+          }
+        },
+        "Gradient boosting": {
+          "best_params": {
+            "learning_rate": 0.05,
+            "max_iter": 200
+          },
+          "fits": 5,
+          "accuracy": 0.7968,
+          "precision": 0.6963,
+          "recall": 0.62,
+          "roc_auc": 0.8632,
+          "seed_std": {
+            "accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "roc_auc": 0.0
+          },
+          "subsample_std": {
+            "accuracy": 0.0015,
+            "precision": 0.0034,
+            "recall": 0.0043,
+            "roc_auc": 0.0008
+          }
+        },
+        "PyTorch MLP": {
+          "best_params": {
+            "hidden_sizes": [
+              128,
+              64
+            ]
+          },
+          "fits": 5,
+          "accuracy": 0.7954,
+          "precision": 0.7035,
+          "recall": 0.5969,
+          "roc_auc": 0.863,
+          "seed_std": {
+            "accuracy": 0.0019,
+            "precision": 0.0044,
+            "recall": 0.0122,
+            "roc_auc": 0.0004
+          },
+          "subsample_std": {
+            "accuracy": 0.0019,
+            "precision": 0.0076,
+            "recall": 0.0109,
+            "roc_auc": 0.0008
+          }
+        }
+      },
+      "differences": [
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "accuracy",
+          "low": 0.0005,
+          "high": 0.0138
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "precision",
+          "low": -0.0079,
+          "high": 0.0181
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "recall",
+          "low": 0.0154,
+          "high": 0.047
+        },
+        {
+          "comparison": "Gradient boosting minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0051,
+          "high": 0.0127
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "accuracy",
+          "low": 0.0007,
+          "high": 0.0117
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "precision",
+          "low": 0.0009,
+          "high": 0.0234
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "recall",
+          "low": -0.0049,
+          "high": 0.0208
+        },
+        {
+          "comparison": "PyTorch MLP minus Logistic regression",
+          "metric": "roc_auc",
+          "low": 0.0057,
+          "high": 0.012
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "accuracy",
+          "low": -0.0054,
+          "high": 0.003
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "precision",
+          "low": -0.0005,
+          "high": 0.0158
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "recall",
+          "low": -0.0328,
+          "high": -0.0142
+        },
+        {
+          "comparison": "PyTorch MLP minus Gradient boosting",
+          "metric": "roc_auc",
+          "low": -0.0025,
+          "high": 0.002
+        }
+      ],
+      "equal_count": {
+        "logreg_flagged": 1625,
+        "logreg_found": 1123,
+        "boosting_flagged": 1699,
+        "boosting_found": 1183,
+        "logreg_recall_at_boosting_count": 0.6095,
+        "boosting_recall": 0.62,
+        "gain_low": -0.0005,
+        "gain_high": 0.0213
+      }
+    }
+  ]
+}
