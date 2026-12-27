@@ -4,6 +4,8 @@ A logistic regression model was 91% accurate at predicting which women earn more
 
 This project measures that gap on 45,222 records from the 1994 Adult Census dataset.
 
+![Women's model on the test set: accuracy 91.4%, always guessing the lower class 88.6%, recall for high earners 40.4%](docs/women-results.svg)
+
 ## Results
 
 | Group | Test rows | Accuracy | Always guess <=50K | Recall for >50K | ROC AUC |
