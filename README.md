@@ -45,7 +45,7 @@ The 2024 version reported 62.1% accuracy for women and 52.0% for men. Both score
 
 The source data writes each label in two ways, such as `<=50K` and `<=50K.` with a period. The separate models used the uncleaned column and learned four classes instead of two.
 
-The notebook now stops if it finds anything other than two labels before the final evaluation. It reports a baseline next to every accuracy score, which would have exposed the bug in 2024.
+The notebook now stops if it finds anything other than two labels before the final evaluation. The final evaluation reports a baseline next to each accuracy score, which would have exposed the bug in 2024.
 
 ## Method
 
