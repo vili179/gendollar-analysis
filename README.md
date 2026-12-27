@@ -18,6 +18,27 @@ This project measures that gap on 45,222 records from the 1994 Adult Census data
 
 **Adding `sex` barely changed the combined model.** It moved accuracy by 0.04 percentage points, or 4 predictions out of 9,045. The `relationship` feature already includes Husband and Wife, so it reveals sex for many rows.
 
+## Model comparison
+
+Logistic regression adds up the effect of each feature and cannot learn how features interact. This comparison tests two models that can. Logistic regression stays as the baseline because its weights are easy to explain.
+
+| Group | Model | Accuracy | Precision | Recall for >50K | ROC AUC |
+|---|---|---:|---:|---:|---:|
+| Women | Logistic regression | 0.914 | 0.718 | 0.404 | 0.911 |
+| Women | Gradient boosting | 0.919 | 0.708 | 0.494 | 0.920 |
+| Women | PyTorch MLP | 0.920 | 0.713 | 0.494 | 0.920 |
+| Men | Logistic regression | 0.789 | 0.691 | 0.589 | 0.854 |
+| Men | Gradient boosting | 0.797 | 0.696 | 0.620 | 0.863 |
+| Men | PyTorch MLP | 0.795 | 0.704 | 0.597 | 0.863 |
+
+**Gradient boosting is the recommended model.** It scores about 0.01 higher than logistic regression on ROC AUC. PyTorch scores about the same as boosting, and boosting is simpler to train.
+
+**Boosting still misses 169 of the 334 women who earn more than $50K.** It found 30 more of them than logistic regression did, with 15 more false alarms.
+
+**Most of that recall gain comes from the cutoff.** Boosting predicts >50K for 233 women, and logistic regression does so for 188. When logistic regression also flags 233 women, its recall rises from 0.404 to 0.467. The better ranking adds the last 0.027.
+
+All three models use the same split and preprocessing. Each gets five candidate settings, chosen by 5-fold cross-validation on the training rows. The 0.5 cutoff was fixed in advance. Boosting and PyTorch scores are the mean of five seeds. [The full results](results/model_comparison.md) include 95% intervals and the standard deviation across seeds.
+
 ## The label bug
 
 The 2024 version reported 62.1% accuracy for women and 52.0% for men. Both scores were worse than always guessing the lower class.
@@ -37,6 +58,16 @@ The notebook now stops if it finds anything other than two labels before the fin
 
 Open the notebook in Google Colab and select **Runtime > Run all**. The first cell installs `ucimlrepo`, which downloads the data. No API key is needed.
 
+To rerun the model comparison, use Python 3.13:
+
+```bash
+pip install -r requirements.txt
+python compare_models.py
+pytest
+```
+
+The script stops if logistic regression no longer matches the results table above.
+
 ## Limits
 
 The data is observational and dates from 1994. The results describe how these models behave, not why incomes differ.
@@ -45,4 +76,6 @@ The data is observational and dates from 1994. The results describe how these mo
 
 Jiarui (Vili) Dai, Susan, Aurora, and Emma built this project for the Fall 2024 Data Dive. Vili Dai corrected the analysis in December 2026.
 
-The data comes from Becker and Kohavi (1996), [Adult](https://doi.org/10)
+Vili Dai added the model comparison in December 2026, after the team project ended. Susan, Aurora, and Emma did not work on it. Claude, an AI assistant, wrote the comparison code.
+
+The data comes from Becker and Kohavi (1996), [Adult](https://doi.org/10.24432/C5XW20)
