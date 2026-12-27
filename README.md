@@ -76,6 +76,6 @@ The data is observational and dates from 1994. The results describe how these mo
 
 Jiarui (Vili) Dai, Susan, Aurora, and Emma built this project for the Fall 2024 Data Dive. Vili Dai corrected the analysis in December 2026.
 
-Vili Dai added the model comparison in December 2026, after the team project ended. Susan, Aurora, and Emma did not work on it. Claude, an AI assistant, wrote the comparison code.
+Vili Dai added the model comparison in December 2026, after the team project ended, with assistance from Claude. Vili chose the models and metrics, and asked for the seed and data-leakage checks. Susan, Aurora, and Emma did not work on this part.
 
 The data comes from Becker and Kohavi (1996), [Adult](https://doi.org/10.24432/C5XW20)
