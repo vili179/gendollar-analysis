@@ -72,7 +72,9 @@ The script stops if logistic regression no longer matches the results table abov
 
 ## Credits
 
-Jiarui (Vili) Dai, Susan, Aurora, and Emma built this project for the Fall 2024 Data Dive. Vili Dai corrected the analysis in December 2026.
+Jiarui (Vili) Dai, Susan, Aurora, and Emma built this project for the Fall 2024 Data Dive. Vili and one teammate started it and built the main part together, and the other two made changes and additions, charts, the slides and the speech.
+
+Vili Dai corrected the analysis in December 2026.
 
 Vili Dai added the model comparison in December 2026, after the team project ended, with assistance from Claude. Vili chose the models and metrics, and asked for the seed and data-leakage checks.
 
