@@ -1,5 +1,7 @@
 # GenDollar
 
+[![Tests](https://github.com/vili179/gendollar-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/vili179/gendollar-analysis/actions/workflows/tests.yml)
+
 A logistic regression model was 91% accurate at predicting which women earn more than $50K. It still missed 60% of the women who do.
 
 This project tests why, on 45,222 records from the 1994 Adult Census dataset. Gradient boosting found 49% of those women instead of 40%. Most of that gain came from predicting >50K for more women, not from ranking them better.
@@ -10,9 +12,9 @@ This project tests why, on 45,222 records from the 1994 Adult Census dataset. Gr
 
 | Group | Test rows | Accuracy | Always guess <=50K | Recall for >50K | ROC AUC |
 |---|---:|---:|---:|---:|---:|
-| All | 9,045 | 0.827 | 0.752 | 0.558 | 0.882 |
-| Women | 2,939 | 0.914 | 0.886 | 0.404 | 0.911 |
-| Men | 6,106 | 0.789 | 0.688 | 0.589 | 0.854 |
+| All | 9,045 | 82.7% | 75.2% | 55.8% | 0.882 |
+| Women | 2,939 | 91.4% | 88.6% | 40.4% | 0.911 |
+| Men | 6,106 | 78.9% | 68.8% | 58.9% | 0.854 |
 
 **Accuracy hides the problem.** Only 11% of women in the test set earn more than $50K. A model that always guesses the lower class already scores 88.6%.
 
@@ -26,18 +28,18 @@ Logistic regression adds up the effect of each feature and cannot learn how feat
 
 | Group | Model | Accuracy | Precision | Recall for >50K | ROC AUC |
 |---|---|---:|---:|---:|---:|
-| Women | Logistic regression | 0.914 | 0.718 | 0.404 | 0.911 |
-| Women | Gradient boosting | 0.919 | 0.708 | 0.494 | 0.920 |
-| Women | PyTorch MLP | 0.920 | 0.713 | 0.494 | 0.920 |
-| Men | Logistic regression | 0.789 | 0.691 | 0.589 | 0.854 |
-| Men | Gradient boosting | 0.797 | 0.696 | 0.620 | 0.863 |
-| Men | PyTorch MLP | 0.795 | 0.704 | 0.597 | 0.863 |
+| Women | Logistic regression | 91.4% | 71.8% | 40.4% | 0.911 |
+| Women | Gradient boosting | 91.9% | 70.8% | 49.4% | 0.920 |
+| Women | PyTorch MLP | 92.0% | 71.3% | 49.4% | 0.920 |
+| Men | Logistic regression | 78.9% | 69.1% | 58.9% | 0.854 |
+| Men | Gradient boosting | 79.7% | 69.6% | 62.0% | 0.863 |
+| Men | PyTorch MLP | 79.5% | 70.4% | 59.7% | 0.863 |
 
 **Gradient boosting is the recommended model.** It scores about 0.01 higher than logistic regression on ROC AUC. PyTorch scores about the same as boosting, and boosting is simpler to train. The cost is explainability: logistic regression gives one weight per input, and boosting does not.
 
 **Boosting still misses 169 of the 334 women who earn more than $50K.** It found 30 more of them than logistic regression did, with 15 more false alarms.
 
-**Most of that recall gain comes from the cutoff.** Boosting predicts >50K for 233 women, and logistic regression does so for 188. When logistic regression also flags 233 women, its recall rises from 0.404 to 0.467. Boosting's better ranking adds the remaining 0.027, with a 95% interval of 0.003 to 0.061. The next step is to choose a cutoff on validation data instead of using 0.5.
+**Most of that recall gain comes from the cutoff.** Boosting predicts >50K for 233 women, and logistic regression does so for 188. When logistic regression also flags 233 women, its recall rises from 40.4% to 46.7%. Boosting's better ranking adds the remaining 2.7 percentage points, with a 95% interval of 0.3 to 6.1. The next step is to choose a cutoff on validation data instead of using 0.5.
 
 All three models use the same split and preprocessing. Each gets five candidate settings, chosen by 5-fold cross-validation on the training rows. The 0.5 cutoff was fixed in advance. Boosting and PyTorch scores are the mean of five seeds. [The full results](results/model_comparison.md) include 95% intervals and the standard deviation across seeds.
 
