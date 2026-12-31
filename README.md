@@ -2,9 +2,9 @@
 
 [![Tests](https://github.com/vili179/gendollar-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/vili179/gendollar-analysis/actions/workflows/tests.yml)
 
-A logistic regression model was 91% accurate at predicting which women earn more than $50K. It still missed 60% of the women who do.
+GenDollar predicts whether a person earns more than $50K, using 45,222 records from the 1994 US census. For women, the first model, a logistic regression, was 91% accurate. It still missed 60% of the women who earn that much.
 
-This project tests why, on 45,222 records from the 1994 Adult Census dataset. Gradient boosting found 49% of those women instead of 40%. Most of that gain came from predicting >50K for more women, not from ranking them better.
+It was then compared with two other models, gradient boosting and a small PyTorch network. Both found 49% of those women instead of 40%. For boosting, the recommended model, most of the gain came from predicting >50K for more women, not from ranking them better.
 
 ![Women's model on the test set: accuracy 91.4%, always guessing the lower class 88.6%, recall for high earners 40.4%](docs/women-results.svg)
 
